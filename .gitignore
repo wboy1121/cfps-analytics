@@ -1,0 +1,26 @@
+# Keep local runs and sensitive inputs out of the public archive
+**/.venv/
+**/__pycache__/
+**/data/
+**/outputs/
+**/runtime/
+**/CFPS/
+*.dta
+*.parquet
+*.joblib
+*.pkl
+*.sqlite*
+*.db
+*.xlsx
+*.docx
+*.xls
+*.pem
+*.key
+*.log
+.env*
+~$*
+*.zip
+!01_materials/4_项目源代码.zip
+!03_runtime/CFPS-SQLite-demo.zip
+*.csv
+!02_demo/sample_synthetic.csv

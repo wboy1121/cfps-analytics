@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CFPS 实施与演示流程对照表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:#102f41;font:16px/1.7 "Microsoft YaHei",sans-serif}main{width:min(1120px,94%);margin:32px auto 60px}header{background:#0a3046;color:white;padding:28px 34px;border-top:5px solid #43baab}h1{font-size:clamp(23px,4vw,36px);line-height:1.25;margin:8px 0 14px}header p{color:#b3eee4;margin:0}h2{font-size:22px;margin:30px 0 12px}p{margin:9px 0}a{color:#006a60;text-underline-offset:4px}nav{padding:16px 0;display:flex;flex-wrap:wrap;gap:18px}section{overflow-x:auto}table{width:100%;min-width:690px;background:white;border-collapse:collapse;table-layout:fixed}th,td{padding:12px 15px;border:1px solid #cfdddf;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#d7efec;color:#075d56}th:first-child{width:17%}td:first-child{font-weight:bold;color:#086658}code{font-size:.94em;background:#edf3f6;padding:2px 4px}video{display:block;max-width:100%;width:860px;margin-top:18px}footer{color:#425f6d;padding-top:24px} @media print{body{font-size:10pt;background:white}main{width:100%;margin:0}header{color:#143449;background:white;padding:5px}header p{color:#143449}video,nav{display:none}tr{break-inside:avoid}h2{break-after:avoid}td,th{padding:5px}table{min-width:0}}
+</style></head>
+<body><main>
+<header><p>大数据技术课程设计　/　CFPS 居民健康分析</p><h1>实施与演示流程对照表</h1>从六轮调查的处理步骤，定位到源码、验证结果和课堂操作。</header>
+<nav><a href="1_课程设计报告.pdf">课程报告</a><a href="2_大数据技术课程设计汇报.pptx">答辩课件</a><a href="3_演示录屏.mp4">演示录屏</a><a href="4_项目源代码.zip">项目源码</a><a href="../03_runtime/CFPS-SQLite-demo.zip">SQLite 看板</a></nav>
+<h2>一　从源码到结果</h2>
+<p>下表中的文件路径相对于源码 ZIP 解压后的 CFPS 文件夹。报告描述原始方案，课件和公开代码包含后续的验证与查询功能。</p>
+<section><table><thead><tr><th>实施环节</th><th>源码入口</th><th>课堂展示</th><th>如何核对</th></tr></thead><tbody>
+<tr><td>采集与清洗</td><td><code>src/preprocessing/build_panel.py</code><br><code>generate_demo.py</code></td><td>第 5、8 页。核对个人与年份组合，区分跳题和明确的否定回答。</td><td>原课题 202,412 条记录。公开生成器用种子 113 模拟 9,049 条记录。</td></tr>
+<tr><td>存储与分区</td><td><code>src/storage/load_spark_hdfs.py</code><br><code>sql/schema_mysql.sql</code></td><td>第 6、9–10 页。说明快照、个人年度明细和省份年度汇总的粒度。</td><td>原批次 2018 年分区有 37,123 行。执行计划中的分区过滤条件限定年份。</td></tr>
+<tr><td>模型验证</td><td><code>src/analysis/m5.py</code><br><code>src/analysis/models.py</code></td><td>第 11–12、17 页。用 2020 年标签选参数，保留 2022 年作独立测试。</td><td>原课题时间测试 AUC 为 0.7563。分类阈值会改变人数统计，保持排序不变。</td></tr>
+<tr><td>统计与图表</td><td><code>src/analysis/</code><br><code>outputs/validation.json</code></td><td>第 13–16 页。结合趋势、固定效应、聚类和关联规则说明结果。</td><td>核对样本分母、得分方向、时间范围和各模块的校验结果。</td></tr>
+<tr><td>数据库前端</td><td><code>dashboard_import.py</code><br><code>serve_dashboard.py</code><br><code>dashboard_db.py</code></td><td>第 7、20 页。更改筛选条件，检查参数绑定、数据表与分类阈值。</td><td>浏览器调用本机服务。SQLite 在 <code>dws_health</code> 与 <code>test_scores</code> 中查询汇总记录。</td></tr>
+</tbody></table></section>
+<h2>二　60 秒现场演示</h2>
+<p>完整解压运行包，在已安装 Python 的电脑上运行“启动看板.bat”，浏览器打开<a href="http://127.0.0.1:8765/#explore">本机查询页</a>。下面的数字取自公开合成批次。</p>
+<section><table><thead><tr><th>录屏时间</th><th>操作</th><th>观察结果</th></tr></thead><tbody>
+<tr><td>00–17 秒</td><td>选择 2018 年、广东、城镇，再单击 2020 年的柱形。</td><td>加权报告率从 32.18% 切换到 27.10%。<a href="../02_demo/01_query.png">查看截图</a></td></tr>
+<tr><td>17–27 秒</td><td>向下滚动，依次单击“SQL 与执行计划”和“数据库表”。</td><td>查看绑定条件和主键查找，再核对八张业务表。<a href="../02_demo/02_sql.png">查询计划</a>　<a href="../02_demo/03_tables.png">数据库表</a></td></tr>
+<tr><td>27–41 秒</td><td>依次进入健康趋势、健康轨迹和慢病预测。</td><td>查看年度指标、分组轨迹和同期分类效果。</td></tr>
+<tr><td>41–60 秒</td><td>切换到下一期报告预测，将阈值调至 0.500，再恢复。</td><td>与原阈值 0.575 相比，正确识别多 36 人，误报多 152 人。<a href="../02_demo/04_threshold.png">阈值截图</a></td></tr>
+</tbody></table></section>
+<video controls preload="metadata" poster="../02_demo/01_query.png" src="3_演示录屏.mp4">请打开同目录中的演示录屏。</video>
+<footer>录屏及看板基于模拟样本。使用原调查数据复算时，须另行准备获授权的面板和对应编码表。</footer>
+</main></body></html>

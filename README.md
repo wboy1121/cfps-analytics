@@ -2,7 +2,7 @@
 
 大数据技术课程设计成果。项目整理 2012 至 2022 年六轮问卷，以 Hadoop HDFS 存储数据，用 Spark SQL 生成分区表，用 Python 分析健康变化，最后通过 SQLite 看板展示查询和预测结果。
 
-[提交清单](01_materials/0_提交清单.md)　[课程报告](01_materials/1_课程设计报告.pdf)　[20 页答辩课件](01_materials/2_大数据技术课程设计汇报.pptx)　[1 分钟录屏](01_materials/3_演示录屏.mp4)　[项目源码](01_materials/4_项目源代码.zip)
+[提交清单](01_materials/0_提交清单.md)　[课程报告](01_materials/1_课程设计报告%281%29.docx)　[20 页答辩课件](01_materials/2_大数据技术课程设计汇报.pptx)　[1 分钟录屏](01_materials/3_演示录屏.mp4)　[项目源码](01_materials/4_项目源代码.zip)
 
 ## 如何查看
 
@@ -30,4 +30,4 @@
 
 [开发仓库](https://github.com/wboy1121/cfps-health-analytics)提供完整实现。本仓库的源码包固定在 [d89771e](https://github.com/wboy1121/cfps-health-analytics/commit/d89771ed24a3dfedf5f48e55ee389a7148e3a56f)，包括依赖清单、数据生成器、建表脚本、测试和 Docker Compose 配置。
 
-公开版省略成员与教师姓名，不提供真实调查微观记录、逐人预测、训练模型或本机保存的查询。使用真实数据时须自行取得相应使用授权。
+课程报告保留原始署名，课件使用成员代号。仓库不提供真实调查微观记录、逐人预测、训练模型或本机保存的查询。使用真实数据时须自行取得相应使用授权。
